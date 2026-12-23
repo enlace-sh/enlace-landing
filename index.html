@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ENLACE — Colectivo de Ciberseguridad</title>
-  <meta name="description" content="ENLACE es un colectivo abierto de ciberseguridad que conecta personas, conocimiento y oportunidades.">
+  <title>Enlace — Herramientas Open Source de Ciberseguridad</title>
+  <meta name="description" content="Herramientas open source para entender, probar y defender la ciberseguridad en el mundo real.">
   <link rel="icon" href="logo-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600;700&display=swap');
-
     *, *::before, *::after {
       margin: 0;
       padding: 0;
@@ -21,10 +22,15 @@
       --yellow: #ffff00;
       --bg-dark: #0a0a1a;
       --bg-card: #12122a;
+      --bg-card-alt: #161634;
       --text: #e0e0f0;
-      --text-dim: #8080b0;
-      --glow-cyan: 0 0 20px rgba(0, 255, 255, 0.15);
-      --glow-magenta: 0 0 20px rgba(255, 0, 255, 0.15);
+      --text-dim: #9292be;
+      --border-cyan: rgba(0, 255, 255, 0.12);
+      --border-magenta: rgba(255, 0, 255, 0.14);
+      --glow-cyan: 0 0 24px rgba(0, 255, 255, 0.16);
+      --glow-magenta: 0 0 24px rgba(255, 0, 255, 0.16);
+      --font-mono: 'Share Tech Mono', monospace;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     html {
@@ -32,11 +38,12 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg-dark);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
     body::before {
@@ -44,22 +51,13 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 255, 255, 0.06), transparent),
-        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(255, 0, 255, 0.04), transparent),
-        radial-gradient(ellipse 50% 40% at 20% 80%, rgba(0, 255, 255, 0.03), transparent);
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 255, 255, 0.07), transparent),
+        radial-gradient(ellipse 55% 40% at 85% 55%, rgba(255, 0, 255, 0.05), transparent),
+        radial-gradient(ellipse 50% 40% at 15% 85%, rgba(0, 255, 255, 0.04), transparent);
       pointer-events: none;
       z-index: 0;
     }
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Scanline overlay */
     .scanlines {
       position: fixed;
       inset: 0;
@@ -74,42 +72,64 @@
       z-index: 9999;
     }
 
-    /* Nav */
-    nav {
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    /* Navigation */
+    header {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 1000;
       padding: 16px 0;
-      background: rgba(10, 10, 26, 0.85);
+      background: rgba(10, 10, 26, 0.86);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(0, 255, 255, 0.08);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.09);
     }
 
-    nav .container {
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 24px;
     }
 
     .nav-logo {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--text);
-      font-family: 'Share Tech Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 1.3rem;
       font-weight: 700;
+      letter-spacing: 1.5px;
     }
 
-    .nav-logo svg {
-      height: 32px;
-      width: auto;
+    .nav-logo-mark {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      background: rgba(0, 255, 255, 0.06);
+      border: 1px solid rgba(0, 255, 255, 0.22);
     }
 
-    .nav-logo span {
+    .nav-logo-text {
       background: linear-gradient(135deg, var(--cyan), var(--magenta));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -118,6 +138,7 @@
 
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 32px;
       list-style: none;
     }
@@ -125,10 +146,13 @@
     .nav-links a {
       color: var(--text-dim);
       text-decoration: none;
-      font-size: 0.875rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      transition: color 0.3s;
+      transition: color 0.25s ease;
       position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .nav-links a:hover,
@@ -143,12 +167,33 @@
       left: 0;
       width: 0;
       height: 1px;
-      background: var(--cyan);
-      transition: width 0.3s;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      transition: width 0.25s ease;
     }
 
     .nav-links a:hover::after {
       width: 100%;
+    }
+
+    .nav-github {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--cyan) !important;
+      padding: 6px 14px;
+      border: 1px solid rgba(0, 255, 255, 0.25);
+      border-radius: 4px;
+      background: rgba(0, 255, 255, 0.04);
+      transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-github::after {
+      display: none !important;
+    }
+
+    .nav-github:hover {
+      background: rgba(0, 255, 255, 0.1);
+      border-color: var(--cyan);
+      box-shadow: var(--glow-cyan);
     }
 
     .hamburger {
@@ -158,7 +203,7 @@
       cursor: pointer;
       background: none;
       border: none;
-      padding: 4px;
+      padding: 6px;
     }
 
     .hamburger span {
@@ -166,56 +211,132 @@
       width: 24px;
       height: 2px;
       background: var(--text);
-      transition: 0.3s;
+      transition: transform 0.25s ease, opacity 0.25s ease;
       border-radius: 2px;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      color: var(--bg-dark);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      box-shadow: 0 0 32px rgba(0, 255, 255, 0.34);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border-color: rgba(0, 255, 255, 0.6);
+      color: var(--cyan);
+      background: rgba(0, 255, 255, 0.03);
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus-visible {
+      border-color: var(--cyan);
+      background: rgba(0, 255, 255, 0.1);
+      box-shadow: var(--glow-cyan);
+      transform: translateY(-2px);
     }
 
     /* Hero */
     .hero {
-      min-height: 100vh;
+      min-height: 92vh;
       display: flex;
       align-items: center;
+      padding: 132px 0 88px;
       position: relative;
-      padding: 120px 0 80px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 56px;
       align-items: center;
     }
 
-    .hero-content h1 {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 8px;
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--cyan);
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .hero-content .glitch-text {
-      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+    .hero-eyebrow::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .hero-content h1 {
+      font-family: var(--font-mono);
+      font-size: clamp(3rem, 6.2vw, 4.75rem);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 22px;
+      letter-spacing: 1px;
+    }
+
+    .brand-gradient {
+      background: linear-gradient(135deg, var(--cyan) 10%, var(--magenta) 95%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       display: inline-block;
     }
 
-    .hero-content .subtitle {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: clamp(1rem, 2vw, 1.25rem);
-      color: var(--text-dim);
-      margin-bottom: 24px;
-      letter-spacing: 2px;
-    }
-
-    .hero-content .tagline {
-      font-size: 1.05rem;
-      color: var(--text-dim);
-      margin-bottom: 40px;
-      max-width: 480px;
+    .hero-subtitle {
+      font-size: clamp(1.08rem, 1.7vw, 1.25rem);
+      color: var(--text);
+      max-width: 540px;
+      margin-bottom: 36px;
       line-height: 1.7;
+      font-weight: 400;
     }
 
     .hero-actions {
@@ -224,54 +345,153 @@
       flex-wrap: wrap;
     }
 
-    .btn {
-      display: inline-flex;
+    /* Hero Terminal Panel */
+    .terminal-card {
+      background: linear-gradient(180deg, rgba(18, 18, 42, 0.94), rgba(12, 12, 30, 0.96));
+      border: 1px solid rgba(0, 255, 255, 0.16);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--glow-cyan), 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .terminal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    }
+
+    .terminal-bar {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 12px 28px;
-      border-radius: 4px;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: 0.25s ease;
-      cursor: pointer;
-      border: 1px solid transparent;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(0, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.09);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), var(--magenta));
-      color: #0a0a1a;
-      box-shadow: var(--glow-cyan);
+    .terminal-dots {
+      display: flex;
+      gap: 7px;
     }
 
-    .btn-primary:hover,
-    .btn-primary:focus-visible {
-      box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
-      transform: translateY(-2px);
+    .terminal-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
     }
 
-    .btn-outline {
-      border-color: var(--cyan);
+    .terminal-dots span:nth-child(1) { background: rgba(255, 0, 255, 0.7); }
+    .terminal-dots span:nth-child(2) { background: rgba(255, 255, 0, 0.7); }
+    .terminal-dots span:nth-child(3) { background: rgba(0, 255, 255, 0.75); }
+
+    .terminal-body {
+      padding: 22px 22px 24px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      line-height: 1.8;
+    }
+
+    .term-cmd {
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .term-prompt {
       color: var(--cyan);
-      background: transparent;
+      margin-right: 8px;
     }
 
-    .btn-outline:hover,
-    .btn-outline:focus-visible {
-      background: rgba(0, 255, 255, 0.08);
-      box-shadow: var(--glow-cyan);
-      transform: translateY(-2px);
+    .term-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
-    /* Sections general */
+    .term-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(10, 10, 26, 0.65);
+      border: 1px solid rgba(0, 255, 255, 0.08);
+    }
+
+    .term-item-name {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .term-item-desc {
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    .term-status {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 3px;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+
+    .term-status-active {
+      color: var(--cyan);
+      background: rgba(0, 255, 255, 0.09);
+      border: 1px solid rgba(0, 255, 255, 0.25);
+    }
+
+    .term-status-wip {
+      color: var(--yellow);
+      background: rgba(255, 255, 0, 0.08);
+      border: 1px solid rgba(255, 255, 0, 0.28);
+    }
+
+    .term-meta {
+      padding-top: 14px;
+      border-top: 1px dashed rgba(0, 255, 255, 0.12);
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .term-meta strong {
+      color: var(--magenta);
+      font-weight: 400;
+    }
+
+    /* Sections */
     section {
-      padding: 100px 0;
+      padding: 96px 0;
+      scroll-margin-top: 76px;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.16), rgba(255, 0, 255, 0.14), transparent);
+      margin: 0 auto;
+      max-width: 1120px;
     }
 
     .section-label {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
       color: var(--cyan);
       letter-spacing: 3px;
       text-transform: uppercase;
@@ -289,36 +509,34 @@
     }
 
     .section-title {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-      margin-bottom: 16px;
+      font-family: var(--font-mono);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 40px;
+      color: var(--text);
     }
 
-    .section-desc {
-      color: var(--text-dim);
-      max-width: 600px;
-      margin-bottom: 48px;
-      font-size: 1rem;
-    }
-
-    /* Philosophy cards */
-    .philo-grid {
+    /* Projects */
+    .projects-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
     }
 
-    .philo-card {
+    .project-card {
       background: var(--bg-card);
-      border: 1px solid rgba(0, 255, 255, 0.06);
-      border-radius: 8px;
-      padding: 36px 28px;
-      transition: 0.3s;
+      border: 1px solid var(--border-cyan);
+      border-radius: 10px;
+      padding: 34px 30px;
+      display: flex;
+      flex-direction: column;
       position: relative;
       overflow: hidden;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
-    .philo-card::before {
+    .project-card::before {
       content: '';
       position: absolute;
       top: 0;
@@ -326,279 +544,382 @@
       right: 0;
       height: 2px;
       background: linear-gradient(90deg, var(--cyan), var(--magenta));
-      opacity: 0;
-      transition: opacity 0.3s;
+      opacity: 0.65;
+      transition: opacity 0.28s ease;
     }
 
-    .philo-card:hover {
-      border-color: rgba(0, 255, 255, 0.15);
+    .project-card:hover {
       transform: translateY(-4px);
+      border-color: rgba(0, 255, 255, 0.28);
       box-shadow: var(--glow-cyan);
     }
 
-    .philo-card:hover::before {
+    .project-card:hover::before {
       opacity: 1;
     }
 
-    .philo-number {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.75rem;
+    .project-card.is-wip {
+      border-color: var(--border-magenta);
+    }
+
+    .project-card.is-wip::before {
+      background: linear-gradient(90deg, var(--magenta), var(--yellow));
+    }
+
+    .project-card.is-wip:hover {
+      border-color: rgba(255, 0, 255, 0.32);
+      box-shadow: var(--glow-magenta);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .project-name {
+      font-family: var(--font-mono);
+      font-size: 1.6rem;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .project-fullname {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
       color: var(--cyan);
-      margin-bottom: 12px;
-      letter-spacing: 2px;
+      margin-top: 6px;
+      letter-spacing: 0.5px;
     }
 
-    .philo-card h3 {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 1.3rem;
-      margin-bottom: 12px;
+    .project-card.is-wip .project-fullname {
+      color: var(--magenta);
     }
 
-    .philo-card p {
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 5px 11px;
+      border-radius: 4px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .badge-open {
+      color: var(--cyan);
+      background: rgba(0, 255, 255, 0.08);
+      border: 1px solid rgba(0, 255, 255, 0.24);
+    }
+
+    .badge-wip {
+      color: var(--yellow);
+      background: rgba(255, 255, 0, 0.08);
+      border: 1px solid rgba(255, 255, 0, 0.3);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      list-style: none;
+    }
+
+    .project-tags li {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
       color: var(--text-dim);
-      font-size: 0.92rem;
-      line-height: 1.7;
+      background: rgba(10, 10, 26, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 3px 10px;
+      border-radius: 4px;
     }
 
-    /* Mission / Vision */
-    .mv-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
+    .project-details {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+      margin-bottom: 28px;
     }
 
-    .mv-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(0, 255, 255, 0.06);
-      border-radius: 8px;
-      padding: 40px 32px;
+    .project-field {
+      padding-left: 14px;
+      border-left: 2px solid rgba(0, 255, 255, 0.25);
+    }
+
+    .project-card.is-wip .project-field {
+      border-left-color: rgba(255, 0, 255, 0.28);
+    }
+
+    .project-field-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .project-card.is-wip .project-field-label {
+      color: var(--magenta);
+    }
+
+    .project-field p {
+      color: var(--text-dim);
+      font-size: 0.94rem;
+      line-height: 1.68;
+    }
+
+    .project-footer {
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .project-status-line {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--yellow);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .project-status-line span {
+      color: var(--text-dim);
+    }
+
+    /* Philosophy */
+    .philosophy-panel {
+      background: linear-gradient(135deg, rgba(18, 18, 42, 0.95), rgba(16, 16, 42, 0.75));
+      border: 1px solid var(--border-cyan);
+      border-radius: 12px;
+      padding: 48px 44px;
       position: relative;
       overflow: hidden;
     }
 
-    .mv-card::after {
+    .philosophy-panel::before {
       content: '';
       position: absolute;
+      top: 0;
       bottom: 0;
-      right: 0;
-      width: 120px;
-      height: 120px;
-      background: radial-gradient(circle, rgba(0, 255, 255, 0.04), transparent);
+      left: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--cyan), var(--magenta));
+    }
+
+    .philosophy-panel::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255, 0, 255, 0.08), transparent 70%);
       pointer-events: none;
     }
 
-    .mv-card .icon {
-      font-size: 1.5rem;
-      margin-bottom: 16px;
-      display: block;
+    .philosophy-panel .section-title {
+      margin-bottom: 22px;
     }
 
-    .mv-card h3 {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 1.25rem;
-      margin-bottom: 12px;
+    .philosophy-text {
+      font-size: clamp(1.04rem, 1.5vw, 1.18rem);
+      color: var(--text);
+      max-width: 780px;
+      line-height: 1.8;
+      margin-bottom: 32px;
     }
 
-    .mv-card p {
-      color: var(--text-dim);
-      font-size: 0.92rem;
-      line-height: 1.7;
-    }
-
-    /* Values */
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .value-item {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 0, 255, 0.06);
-      border-radius: 8px;
-      padding: 24px 24px;
-      transition: 0.3s;
-    }
-
-    .value-item:hover {
-      border-color: rgba(255, 0, 255, 0.15);
-      box-shadow: var(--glow-magenta);
-    }
-
-    .value-item h4 {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 1rem;
-      color: var(--magenta);
-      margin-bottom: 8px;
-    }
-
-    .value-item p {
-      color: var(--text-dim);
-      font-size: 0.88rem;
-      line-height: 1.6;
-    }
-
-    /* Community activities */
-    .community-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .activity-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(0, 255, 255, 0.06);
-      border-radius: 8px;
-      padding: 28px 24px;
-      transition: 0.3s;
-    }
-
-    .activity-card:hover {
-      border-color: rgba(0, 255, 255, 0.15);
-      transform: translateY(-3px);
-      box-shadow: var(--glow-cyan);
-    }
-
-    .activity-card .emoji {
-      font-size: 1.5rem;
-      display: block;
-      margin-bottom: 12px;
-    }
-
-    .activity-card h4 {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 1rem;
-      margin-bottom: 8px;
-    }
-
-    .activity-card p {
-      color: var(--text-dim);
-      font-size: 0.88rem;
-      line-height: 1.6;
-    }
-
-    .activity-card ul {
-      list-style: none;
-      margin-top: 10px;
+    .pillar-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 12px;
+      list-style: none;
     }
 
-    .activity-card ul li {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.72rem;
+    .pillar-strip li {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
       color: var(--cyan);
       background: rgba(0, 255, 255, 0.06);
-      padding: 3px 10px;
-      border-radius: 3px;
-      border: 1px solid rgba(0, 255, 255, 0.1);
+      border: 1px solid rgba(0, 255, 255, 0.18);
+      padding: 8px 15px;
+      border-radius: 5px;
+      letter-spacing: 0.5px;
     }
 
-    /* Channels */
-    #canales {
-      scroll-margin-top: 80px;
-    }
-
-    .channels-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 20px;
-    }
-
-    .channel-card {
+    /* Open Development / Collaborate */
+    .collab-box {
       background: var(--bg-card);
-      border: 1px solid rgba(0, 255, 255, 0.06);
-      border-radius: 8px;
-      padding: 28px 24px;
-      text-decoration: none;
+      border: 1px solid var(--border-magenta);
+      border-radius: 12px;
+      padding: 46px 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .collab-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--magenta), var(--cyan));
+    }
+
+    .collab-box .section-title {
+      margin-bottom: 20px;
+    }
+
+    .collab-text {
+      color: var(--text-dim);
+      font-size: 1.02rem;
+      line-height: 1.78;
+      margin-bottom: 28px;
+    }
+
+    .collab-ways {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      list-style: none;
+    }
+
+    .collab-ways li {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
       color: var(--text);
-      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .collab-ways li::before {
+      content: '>';
+      color: var(--magenta);
+      font-weight: 700;
+    }
+
+    .collab-cta {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 28px;
+      border-radius: 8px;
+      background: rgba(10, 10, 26, 0.72);
+      border: 1px solid rgba(0, 255, 255, 0.14);
     }
 
-    .channel-card:hover {
-      border-color: var(--cyan);
-      transform: translateY(-4px);
-      box-shadow: var(--glow-cyan);
-    }
-
-    .channel-card .channel-icon {
-      width: 48px;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 12px;
-      background: rgba(0, 255, 255, 0.05);
-      border: 1px solid rgba(0, 255, 255, 0.1);
-    }
-
-    .channel-card .channel-icon svg {
-      width: 26px;
-      height: 26px;
-    }
-
-    .channel-card h4 {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 1rem;
-    }
-
-    .channel-card p {
-      color: var(--text-dim);
-      font-size: 0.82rem;
-      line-height: 1.5;
-    }
-
-    .channel-card .channel-arrow {
+    .collab-cta-label {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
       color: var(--cyan);
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.85rem;
-      opacity: 0;
-      transition: opacity 0.3s, transform 0.3s;
+      letter-spacing: 2px;
+      text-transform: uppercase;
     }
 
-    .channel-card:hover .channel-arrow {
-      opacity: 1;
-      transform: translateX(4px);
+    .collab-cta-note {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+
+    .collab-cta .btn {
+      width: 100%;
     }
 
     /* Footer */
     footer {
-      border-top: 1px solid rgba(0, 255, 255, 0.06);
-      padding: 40px 0;
-      text-align: center;
+      border-top: 1px solid rgba(0, 255, 255, 0.08);
+      padding: 38px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
     }
 
     footer p {
       color: var(--text-dim);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
+      font-family: var(--font-mono);
     }
 
     footer .footer-links {
       display: flex;
-      justify-content: center;
+      align-items: center;
       gap: 24px;
-      margin-top: 12px;
       list-style: none;
+      flex-wrap: wrap;
     }
 
     footer .footer-links a {
       color: var(--text-dim);
       text-decoration: none;
-      font-size: 0.82rem;
-      transition: color 0.3s;
+      font-size: 0.85rem;
+      transition: color 0.25s ease;
     }
 
     footer .footer-links a:hover {
       color: var(--cyan);
     }
 
-    /* Mobile */
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        min-height: auto;
+        padding: 120px 0 72px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .collab-box {
+        grid-template-columns: 1fr;
+        padding: 36px 28px;
+      }
+
+      .philosophy-panel {
+        padding: 36px 28px;
+      }
+    }
+
     @media (max-width: 768px) {
       .nav-links {
         display: none;
@@ -606,12 +927,13 @@
         top: 100%;
         left: 0;
         right: 0;
-        background: rgba(10, 10, 26, 0.95);
+        background: rgba(10, 10, 26, 0.97);
         backdrop-filter: blur(12px);
         flex-direction: column;
+        align-items: flex-start;
         padding: 24px;
-        gap: 20px;
-        border-bottom: 1px solid rgba(0, 255, 255, 0.08);
+        gap: 18px;
+        border-bottom: 1px solid rgba(0, 255, 255, 0.12);
       }
 
       .nav-links.open {
@@ -622,306 +944,341 @@
         display: flex;
       }
 
-    .hero-grid {
-      grid-template-columns: 1fr;
-      text-align: center;
-    }
-
-    .hero-content .tagline {
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero-actions {
-      justify-content: center;
-    }
-
-      .hero-content .tagline {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-actions {
-        justify-content: center;
-      }
-
-      .hero-visual {
-        order: -1;
-      }
-
-      .hero-logo {
-        max-width: 200px;
-      }
-
-      .philo-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .mv-grid {
-        grid-template-columns: 1fr;
-      }
-
       section {
-        padding: 64px 0;
+        padding: 72px 0;
       }
 
-      .section-desc {
-        margin-left: auto;
-        margin-right: auto;
+      .collab-ways {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        flex-direction: column;
         text-align: center;
-      }
-
-      .section-label {
-        justify-content: center;
       }
     }
 
     @media (max-width: 480px) {
-      .hero-content h1 {
-        font-size: 2rem;
-      }
-
-      .hero-logo {
-        max-width: 160px;
-      }
-
       .container {
         padding: 0 16px;
+      }
+
+      .project-card {
+        padding: 26px 20px;
+      }
+
+      .project-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .philosophy-panel,
+      .collab-box {
+        padding: 28px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition: none !important;
       }
     }
   </style>
 </head>
 <body>
-  <div class="scanlines"></div>
+  <div class="scanlines" aria-hidden="true"></div>
 
-  <nav>
-    <div class="container">
-      <a href="#" class="nav-logo">
-        <span>ENLACE</span>
+  <header>
+    <div class="container nav-inner">
+      <a href="#inicio" class="nav-logo" aria-label="Enlace — Inicio">
+        <span class="nav-logo-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="url(#brand-grad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00ffff"/>
+                <stop offset="100%" stop-color="#ff00ff"/>
+              </linearGradient>
+            </defs>
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </span>
+        <span class="nav-logo-text">ENLACE</span>
       </a>
-      <button class="hamburger" aria-label="Menu" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('open')">
+
+      <button class="hamburger" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-menu">
         <span></span>
         <span></span>
         <span></span>
       </button>
-      <ul class="nav-links">
-        <li><a href="#filosofia">Filosofía</a></li>
-        <li><a href="#mision-vision">Misión</a></li>
-        <li><a href="#valores">Valores</a></li>
-        <li><a href="#comunidad">Comunidad</a></li>
-        <li><a href="#canales">Canales</a></li>
-      </ul>
-    </div>
-  </nav>
 
-  <section class="hero" id="inicio">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <p class="subtitle">// COLECTIVO DE CIBERSEGURIDAD</p>
-          <h1>
-            <span class="glitch-text">ENLACE</span>
-          </h1>
-          <p class="tagline">
-            Conectamos personas, conocimiento y oportunidades para fortalecer nuestra capacidad colectiva de proteger sistemas, organizaciones y comunidades.
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#filosofia">Filosofía</a></li>
+          <li><a href="#colaborar">Cómo colaborar</a></li>
+          <li>
+            <a href="https://github.com/enlace-sh" target="_blank" rel="noopener noreferrer" class="nav-github">
+              GitHub ↗
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="hero-eyebrow">enlace.sh · open source</p>
+            <h1><span class="brand-gradient">Enlace</span></h1>
+            <p class="hero-subtitle">
+              Herramientas open source para entender, probar y defender la ciberseguridad en el mundo real.
+            </p>
+            <div class="hero-actions">
+              <a href="https://github.com/enlace-sh" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+                Ver proyectos en GitHub
+              </a>
+              <a href="#colaborar" class="btn btn-outline">
+                Cómo colaborar
+              </a>
+            </div>
+          </div>
+
+          <aside class="terminal-card" aria-label="Resumen de proyectos de Enlace">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span>enlace.sh — repos</span>
+            </div>
+            <div class="terminal-body">
+              <p class="term-cmd"><span class="term-prompt">$</span>ls ./proyectos</p>
+              <ul class="term-list">
+                <li class="term-item">
+                  <div>
+                    <div class="term-item-name">rsnmt</div>
+                    <div class="term-item-desc">Flask · nmap async · SQLite · API REST</div>
+                  </div>
+                  <span class="term-status term-status-active">OPEN SOURCE</span>
+                </li>
+                <li class="term-item">
+                  <div>
+                    <div class="term-item-name">jorsh</div>
+                    <div class="term-item-desc">ESP32-2432S028 (CYD) · Wi-Fi &amp; BLE</div>
+                  </div>
+                  <span class="term-status term-status-wip">EN DESARROLLO</span>
+                </li>
+              </ul>
+              <div class="term-meta">
+                <span>enfoque: <strong>sin cajas negras</strong></span>
+                <span>flujo: <strong>SDD + GitHub</strong></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <section id="proyectos">
+      <div class="container">
+        <p class="section-label">Proyectos</p>
+        <h2 class="section-title">Herramientas abiertas</h2>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <div>
+                <h3 class="project-name">RSNMT</h3>
+                <p class="project-fullname">Really Simple Network Mapping Tool</p>
+              </div>
+              <span class="badge badge-open">
+                <span class="badge-dot" aria-hidden="true"></span>
+                Open Source
+              </span>
+            </div>
+
+            <ul class="project-tags" aria-label="Tecnologías de RSNMT">
+              <li>Flask</li>
+              <li>nmap</li>
+              <li>SQLite</li>
+              <li>API REST</li>
+              <li>Sin root</li>
+            </ul>
+
+            <div class="project-details">
+              <div class="project-field">
+                <p class="project-field-label">Qué es</p>
+                <p>
+                  Una app ligera en Flask que ejecuta escaneos nmap de forma asíncrona, almacena resultados en SQLite y los expone mediante API REST y una interfaz web mínima.
+                </p>
+              </div>
+              <div class="project-field">
+                <p class="project-field-label">Por qué existe</p>
+                <p>
+                  Enseña cómo interactúan un escáner de red, una cola en segundo plano y una API sin necesitar privilegios de administrador (root), pero sigue siendo práctica para inventarios rápidos y pruebas en laboratorio.
+                </p>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <a href="https://github.com/enlace-sh/rsnmt" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Ver repositorio
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card is-wip">
+            <div class="project-top">
+              <div>
+                <h3 class="project-name">JORSH</h3>
+                <p class="project-fullname">ESP32-2432S028 &ldquo;Cheap Yellow Display&rdquo;</p>
+              </div>
+              <span class="badge badge-wip">
+                <span class="badge-dot" aria-hidden="true"></span>
+                En desarrollo
+              </span>
+            </div>
+
+            <ul class="project-tags" aria-label="Tecnologías de JORSH">
+              <li>ESP32-2432S028</li>
+              <li>Firmware</li>
+              <li>Wi-Fi</li>
+              <li>BLE</li>
+              <li>Hardware</li>
+            </ul>
+
+            <div class="project-details">
+              <div class="project-field">
+                <p class="project-field-label">Qué es</p>
+                <p>
+                  Firmware experimental y didáctico para placas ESP32-2432S028 ("Cheap Yellow Display") enfocado en exploración Wi-Fi y BLE.
+                </p>
+              </div>
+              <div class="project-field">
+                <p class="project-field-label">Por qué existe</p>
+                <p>
+                  Convierte hardware económico y común en una herramienta portátil para aprender sobre redes inalámbricas y experimentación física.
+                </p>
+              </div>
+            </div>
+
+            <div class="project-footer">
+              <p class="project-status-line">
+                <span>Estado:</span> En desarrollo
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <section id="filosofia">
+      <div class="container">
+        <div class="philosophy-panel">
+          <p class="section-label">Filosofía</p>
+          <h2 class="section-title">Hecho para usarse y entenderse</h2>
+          <p class="philosophy-text">
+            Enlace existe para aportar herramientas abiertas que cualquiera pueda usar, estudiar y mejorar. Creemos en el software y hardware accesible, auditable y sin cajas negras: fácil de explicar el primer día y lo suficientemente sólido para llevarlo al laboratorio o al trabajo real.
           </p>
-          <div class="hero-actions">
-            <a href="#comunidad" class="btn btn-primary">Explorar →</a>
-            <a href="#canales" class="btn btn-outline">Unirse</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="filosofia">
-    <div class="container">
-      <p class="section-label">Filosofía</p>
-      <h2 class="section-title">Nuestros principios</h2>
-      <p class="section-desc">ENLACE se construye alrededor de tres pilares fundamentales que guían todo lo que hacemos.</p>
-      <div class="philo-grid">
-        <div class="philo-card">
-          <p class="philo-number">01</p>
-          <h3>Aprender</h3>
-          <p>Aprendemos unos de otros, de la experiencia, de la investigación y de la práctica. No importa si estás comenzando o si llevas años: todos tenemos algo que aprender y algo que enseñar.</p>
-        </div>
-        <div class="philo-card">
-          <p class="philo-number">02</p>
-          <h3>Construir</h3>
-          <p>Convertimos el conocimiento en práctica. Creamos laboratorios, herramientas, documentación, automatizaciones, proyectos Open Source y otros recursos útiles para la comunidad.</p>
-        </div>
-        <div class="philo-card">
-          <p class="philo-number">03</p>
-          <h3>Compartir</h3>
-          <p>Devolvemos a la comunidad lo que aprendemos y construimos mediante charlas, talleres, publicaciones, proyectos y participación en eventos dentro y fuera de ENLACE.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="mision-vision">
-    <div class="container">
-      <p class="section-label">Dirección</p>
-      <h2 class="section-title">Misión &amp; Visión</h2>
-      <p class="section-desc">Hacia dónde vamos y por qué existimos como colectivo.</p>
-      <div class="mv-grid">
-        <div class="mv-card">
-          <span class="icon">🎯</span>
-          <h3>Misión</h3>
-          <p>Crear una comunidad abierta de ciberseguridad que conecte personas, conocimiento y oportunidades, promoviendo el aprendizaje colaborativo, la construcción de capacidades prácticas y el intercambio abierto de conocimiento para fortalecer la protección de organizaciones y personas.</p>
-        </div>
-        <div class="mv-card">
-          <span class="icon">🌎</span>
-          <h3>Visión</h3>
-          <p>Convertirnos en una comunidad de referencia en Panamá y la región para aprender, construir y compartir conocimiento en ciberseguridad, reconocida por nuestra cultura colaborativa, nuestras contribuciones técnicas y nuestro impacto positivo en el ecosistema.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="valores">
-    <div class="container">
-      <p class="section-label">Valores</p>
-      <h2 class="section-title">Nuestra identidad</h2>
-      <p class="section-desc">Los principios que nos definen como colectivo.</p>
-      <div class="values-grid">
-        <div class="value-item">
-          <h4>Respeto</h4>
-          <p>Tratamos a todas las personas con respeto, independientemente de su experiencia, formación o nivel técnico.</p>
-        </div>
-        <div class="value-item">
-          <h4>Inclusión</h4>
-          <p>Un espacio donde estudiantes, profesionales, investigadores, desarrolladores y curiosos pueden participar.</p>
-        </div>
-        <div class="value-item">
-          <h4>Conocimiento abierto</h4>
-          <p>Materiales y proyectos abiertos, reutilizables y accesibles para toda la comunidad.</p>
-        </div>
-        <div class="value-item">
-          <h4>Colaboración</h4>
-          <p>Preferimos construir juntos antes que competir entre nosotros.</p>
-        </div>
-        <div class="value-item">
-          <h4>Responsabilidad</h4>
-          <p>La ciberseguridad debe practicarse de forma ética, responsable y respetuosa.</p>
-        </div>
-        <div class="value-item">
-          <h4>Sin elitismo</h4>
-          <p>El conocimiento no otorga superioridad. Los niveles de contribución representan participación, no jerarquía.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="comunidad">
-    <div class="container">
-      <p class="section-label">Comunidad</p>
-      <h2 class="section-title">Actividades</h2>
-      <p class="section-desc">Formas de participar y crecer dentro de ENLACE.</p>
-      <div class="community-grid">
-        <div class="activity-card">
-          <span class="emoji">🎤</span>
-          <h4>Charlas técnicas</h4>
-          <p>Espacios para compartir conocimientos, experiencias y casos prácticos.</p>
-        </div>
-        <div class="activity-card">
-          <span class="emoji">🛠️</span>
-          <h4>Workshops</h4>
-          <p>Sesiones prácticas orientadas a aprender construyendo.</p>
-        </div>
-        <div class="activity-card">
-          <span class="emoji">🤝</span>
-          <h4>Networking</h4>
-          <p>Espacios para conectar personas, compartir experiencias y crear oportunidades de colaboración.</p>
-        </div>
-        <div class="activity-card">
-          <span class="emoji">📦</span>
-          <h4>Proyectos Open Source</h4>
-          <p>Desarrollo colaborativo de herramientas, laboratorios, scripts, reglas de detección, documentación y más.</p>
-          <ul>
-            <li>herramientas</li>
-            <li>laboratorios</li>
-            <li>scripts</li>
-            <li>detección</li>
-            <li>playbooks</li>
-            <li>guías</li>
-          </ul>
-        </div>
-        <div class="activity-card">
-          <span class="emoji">🌐</span>
-          <h4>Participación externa</h4>
-          <p>Representamos a la comunidad en conferencias, meetups, universidades, paneles, podcasts y eventos nacionales y regionales.</p>
-          <ul>
-            <li>conferencias</li>
-            <li>meetups</li>
-            <li>universidades</li>
-            <li>paneles</li>
-            <li>podcasts</li>
+          <ul class="pillar-strip" aria-label="Principios de diseño">
+            <li>Accesible</li>
+            <li>Auditable</li>
+            <li>Sin cajas negras</li>
+            <li>Laboratorio &amp; mundo real</li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="canales">
-    <div class="container">
-      <p class="section-label">Canales</p>
-      <h2 class="section-title">Conéctate con ENLACE</h2>
-      <p class="section-desc">Únete a nuestros canales oficiales y sé parte de la comunidad.</p>
-      <div class="channels-grid">
-        <a href="https://wa.me/" target="_blank" rel="noopener" class="channel-card">
-          <div class="channel-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#00ffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            </svg>
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <section id="colaborar">
+      <div class="container">
+        <div class="collab-box">
+          <div>
+            <p class="section-label">Cómo colaborar</p>
+            <h2 class="section-title">Desarrollo abierto y transparente</h2>
+            <p class="collab-text">
+              Hoy en día, las herramientas de Enlace son desarrolladas principalmente por una sola persona con el apoyo de agentes de IA y desarrollo guiado por especificaciones (Spec Driven Development). Si quieres probar una herramienta, reportar un bug, mejorar la documentación o proponer un cambio, la puerta está abierta en GitHub.
+            </p>
+            <ul class="collab-ways" aria-label="Formas de contribuir">
+              <li>Probar una herramienta</li>
+              <li>Reportar un bug</li>
+              <li>Mejorar la documentación</li>
+              <li>Proponer un cambio</li>
+            </ul>
           </div>
-          <h4>WhatsApp</h4>
-          <p>Grupo principal de la comunidad</p>
-          <span class="channel-arrow">→</span>
-        </a>
-        <a href="https://discord.com" target="_blank" rel="noopener" class="channel-card">
-          <div class="channel-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#00ffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
-            </svg>
+
+          <div class="collab-cta">
+            <span class="collab-cta-label">// Código abierto</span>
+            <p class="collab-cta-note">
+              Issues, pull requests, documentación y especificaciones disponibles públicamente.
+            </p>
+            <a href="https://github.com/enlace-sh" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+              </svg>
+              Ir a github.com/enlace-sh
+            </a>
           </div>
-          <h4>Discord</h4>
-          <p>Canales de voz, texto y eventos</p>
-          <span class="channel-arrow">→</span>
-        </a>
-        <a href="https://github.com/enlace-sh" target="_blank" rel="noopener" class="channel-card">
-          <div class="channel-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#00ffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-            </svg>
-          </div>
-          <h4>GitHub</h4>
-          <p>Proyectos Open Source</p>
-          <span class="channel-arrow">→</span>
-        </a>
-        <a href="mailto:info@enlace.sh" class="channel-card">
-          <div class="channel-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#00ffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
-            </svg>
-          </div>
-          <h4>Email</h4>
-          <p>Contacto directo</p>
-          <span class="channel-arrow">→</span>
-        </a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">
-      <p>© 2026 ENLACE — Colectivo de Ciberseguridad</p>
+    <div class="container footer-inner">
+      <p>© 2026 ENLACE · enlace.sh</p>
       <ul class="footer-links">
-        <li><a href="https://raw.githubusercontent.com/enlace-sh/.github/refs/heads/main/profile/MANIFIESTO.md">Manifiesto</a></li>
-        <li><a href="https://github.com/enlace-sh">GitHub</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#filosofia">Filosofía</a></li>
+        <li><a href="#colaborar">Cómo colaborar</a></li>
+        <li><a href="https://github.com/enlace-sh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
       </ul>
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var btn = document.querySelector('.hamburger');
+      var menu = document.getElementById('nav-menu');
+      if (!btn || !menu) return;
+
+      btn.addEventListener('click', function () {
+        var isOpen = menu.classList.toggle('open');
+        btn.classList.toggle('active', isOpen);
+        btn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      menu.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          menu.classList.remove('open');
+          btn.classList.remove('active');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
