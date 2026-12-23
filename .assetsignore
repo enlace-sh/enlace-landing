@@ -2,6 +2,7 @@
 .git/**
 .github
 .env
+.gitignore
 wrangler.toml
 wrangler.jsonc
 README.md
