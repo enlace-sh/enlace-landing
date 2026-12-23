@@ -1,0 +1,7 @@
+.git
+.git/**
+.github
+.env
+wrangler.toml
+wrangler.jsonc
+README.md
